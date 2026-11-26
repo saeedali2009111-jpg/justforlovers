@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Letter For You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#14232b; --deep:#0e1a20; --paper:#fbf6ec; --env:#e6d9c3; --env-dark:#d3c3a8;
+  --wax:#b23a48; --gold:#ffc2d1; --ink:#2d3a40;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --hand:'Caveat','Segoe Script','Bradley Hand',cursive;
+}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{
+  background:radial-gradient(ellipse at 50% 0%,#f08aa8 0%,#b03a68 38%,#5a1640 75%,#33102b 100%) fixed;
+  color:#fff0f3;font-family:var(--serif);font-weight:300;overflow-x:hidden;
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+}
+#sparks{position:fixed;inset:0;pointer-events:none;z-index:0}
+#sparks i{position:absolute;bottom:-40px;font-style:normal;color:rgba(255,210,224,.8);font-size:var(--s);opacity:0;
+  text-shadow:0 0 12px rgba(255,140,175,.7);animation:floatup var(--d) linear var(--delay) infinite}
+@keyframes floatup{
+  0%{opacity:0;transform:translate(0,0) rotate(-10deg)}
+  10%{opacity:.9}
+  50%{transform:translate(var(--x),-55vh) rotate(12deg)}
+  90%{opacity:.6}
+  100%{opacity:0;transform:translate(calc(var(--x)*-1),-110vh) rotate(-8deg)}
+}
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:72px 20px 96px;text-align:center}
+h1{font-size:clamp(2.6rem,9vw,5rem);font-weight:300;font-style:italic;letter-spacing:.01em;line-height:1.05}
+h1 span{display:inline-block;opacity:0;transform:translateY(18px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.sub{margin:18px auto 0;max-width:34ch;font-size:1.15rem;line-height:1.6;opacity:0;animation:rise 1s ease 1.2s forwards;color:#fbd9e2}
+.pair{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:64px 56px;margin-top:64px}
+.slot{width:min(340px,86vw);margin-top:0;transition:margin-top .9s cubic-bezier(.3,.7,.2,1)}
+.slot.open{margin-top:290px}
+.cap{font-family:var(--hand);font-size:1.6rem;margin-top:18px;color:var(--gold)}
+.env{position:relative;width:100%;height:230px;background:none;border:0;cursor:pointer;display:block;perspective:900px;
+  filter:drop-shadow(0 18px 24px rgba(0,0,0,.4));-webkit-tap-highlight-color:transparent}
+.env:focus-visible{outline:3px solid var(--gold);outline-offset:10px;border-radius:6px}
+.env:not(.is-open){animation:bob 4.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-.6deg)}}
+.back{position:absolute;inset:0;background:var(--env-dark);border-radius:6px;z-index:0}
+.flap{position:absolute;left:0;right:0;top:0;height:135px;z-index:4;transform-origin:50% 0;
+  background:linear-gradient(#ecdfc9,var(--env));clip-path:polygon(0 0,100% 0,50% 100%);
+  border-radius:6px 6px 0 0;transition:transform .7s cubic-bezier(.4,.1,.2,1),z-index 0s;}
+.is-open .flap{transform:rotateX(180deg);z-index:1;transition:transform .7s cubic-bezier(.4,.1,.2,1),z-index 0s .35s;background:var(--env-dark)}
+.front{position:absolute;inset:0;z-index:3;border-radius:6px;
+  background:linear-gradient(180deg,#eadfca,#dccdb0);
+  clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.seal{position:absolute;left:50%;top:104px;width:52px;height:52px;margin-left:-26px;z-index:5;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#d4586a,var(--wax) 65%);box-shadow:0 3px 8px rgba(0,0,0,.4);
+  display:grid;place-items:center;color:#f4cfd4;font-size:1.4rem;transition:transform .4s,opacity .4s}
+.is-open .seal{transform:scale(.2) rotate(40deg);opacity:0}
+.letter{position:absolute;left:5%;width:90%;top:22px;height:186px;z-index:2;background:var(--paper);color:var(--ink);
+  border-radius:3px;padding:22px 22px 0;text-align:left;overflow:hidden;
+  background-image:repeating-linear-gradient(transparent 0 29px,rgba(80,110,120,.18) 29px 30px);
+  transform:translateY(0);transition:transform 1s cubic-bezier(.3,.7,.2,1) .45s,height 1s cubic-bezier(.3,.7,.2,1) .45s}
+.is-open .letter{height:350px;transform:translateY(-255px)}
+.letter p{font-family:var(--hand);font-size:1.4rem;line-height:30px;font-weight:500}
+.letter .to{font-size:1.7rem;font-weight:600;color:var(--wax)}
+.letter .sig{text-align:right;margin-top:6px;font-size:1.55rem}
+.letter p+p{margin-top:0}
+.hint{margin-top:56px;font-size:.95rem;color:#f3c3d0;opacity:0;animation:rise 1s ease 2s forwards}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}
+  #sparks{display:none}
+}
+</style>
+</head>
+<body>
+<div id="sparks" aria-hidden="true"></div>
+<main>
+  <h1 aria-label="A letter for you"><span style="animation-delay:.1s">A letter</span> <span style="animation-delay:.4s">for you</span></h1>
+  <p class="sub">Something I’ve wanted to tell you. Open the envelope to read it.</p>
+
+  <div class="pair">
+    <div class="slot">
+      <button class="env" type="button" aria-expanded="false" aria-label="Open the letter">
+        <div class="back"></div>
+        <div class="letter">
+          <p class="to">To you,</p>
+          <p>I still remember the first time I really noticed you. Nothing happened, and somehow everything did.</p>
+          <p>Since then, ordinary days have turned into the ones I keep. I wrote this down so you can read it whenever you need reminding:</p>
+          <p>I’m so glad it was you.</p>
+          <p class="sig">— me</p>
+        </div>
+        <div class="flap"></div>
+        <div class="front"></div>
+        <div class="seal">♥</div>
+      </button>
+      <p class="cap">for you</p>
+    </div>
+
+  </div>
+  <p class="hint">Tap the envelope. Tap it again to close it.</p>
+</main>
+<script>
+document.querySelectorAll('.env').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var open=btn.classList.toggle('is-open');
+    btn.parentElement.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',open);
+  });
+});
+var box=document.getElementById('sparks');
+for(var i=0;i<26;i++){
+  var s=document.createElement('i');
+  s.textContent='♥';
+  s.style.left=Math.random()*100+'%';
+  s.style.setProperty('--s',(14+Math.random()*26)+'px');
+  s.style.setProperty('--x',(Math.random()*90-45)+'px');
+  s.style.setProperty('--d',(9+Math.random()*9)+'s');
+  s.style.setProperty('--delay',-(Math.random()*14)+'s');
+  box.appendChild(s);
+}
+</script>
+</body>
+</html>
